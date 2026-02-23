@@ -1,0 +1,111 @@
+import type { FederalTaxParams } from '../types/taxParams';
+
+export const FEDERAL_2025: FederalTaxParams = {
+  year: 2025,
+  single: {
+    standardDeduction: 15_000,
+    brackets: [
+      { min: 0, max: 11_925, rate: 0.10 },
+      { min: 11_925, max: 48_475, rate: 0.12 },
+      { min: 48_475, max: 103_350, rate: 0.22 },
+      { min: 103_350, max: 197_300, rate: 0.24 },
+      { min: 197_300, max: 250_525, rate: 0.32 },
+      { min: 250_525, max: 626_350, rate: 0.35 },
+      { min: 626_350, max: Infinity, rate: 0.37 },
+    ],
+    saltCapDefault: 40_000,
+    saltCapPhaseoutStart: 500_000,
+    saltCapPhaseoutRate: 0.01,
+    saltCapFloor: 10_000,
+    childTaxCreditAmount: 2_000,
+    childTaxCreditPhaseoutStart: 200_000,
+    childTaxCreditPhaseoutRate: 50,
+    seniorAdditionalDeduction: 0,
+  },
+  marriedFilingJointly: {
+    standardDeduction: 30_000,
+    brackets: [
+      { min: 0, max: 23_850, rate: 0.10 },
+      { min: 23_850, max: 96_950, rate: 0.12 },
+      { min: 96_950, max: 206_700, rate: 0.22 },
+      { min: 206_700, max: 394_600, rate: 0.24 },
+      { min: 394_600, max: 501_050, rate: 0.32 },
+      { min: 501_050, max: 751_600, rate: 0.35 },
+      { min: 751_600, max: Infinity, rate: 0.37 },
+    ],
+    saltCapDefault: 40_000,
+    saltCapPhaseoutStart: 1_000_000,
+    saltCapPhaseoutRate: 0.01,
+    saltCapFloor: 10_000,
+    childTaxCreditAmount: 2_000,
+    childTaxCreditPhaseoutStart: 400_000,
+    childTaxCreditPhaseoutRate: 50,
+    seniorAdditionalDeduction: 0,
+  },
+  marriedFilingSeparately: {
+    standardDeduction: 15_000,
+    brackets: [
+      { min: 0, max: 11_925, rate: 0.10 },
+      { min: 11_925, max: 48_475, rate: 0.12 },
+      { min: 48_475, max: 103_350, rate: 0.22 },
+      { min: 103_350, max: 197_300, rate: 0.24 },
+      { min: 197_300, max: 250_525, rate: 0.32 },
+      { min: 250_525, max: 375_800, rate: 0.35 },
+      { min: 375_800, max: Infinity, rate: 0.37 },
+    ],
+    saltCapDefault: 20_000,
+    saltCapPhaseoutStart: 500_000,
+    saltCapPhaseoutRate: 0.01,
+    saltCapFloor: 5_000,
+    childTaxCreditAmount: 2_000,
+    childTaxCreditPhaseoutStart: 200_000,
+    childTaxCreditPhaseoutRate: 50,
+    seniorAdditionalDeduction: 0,
+  },
+  capitalGains: {
+    single: {
+      brackets: [
+        { min: 0, max: 48_350, rate: 0.00 },
+        { min: 48_350, max: 533_400, rate: 0.15 },
+        { min: 533_400, max: Infinity, rate: 0.20 },
+      ],
+      niitThreshold: 200_000,
+      niitRate: 0.038,
+    },
+    marriedFilingJointly: {
+      brackets: [
+        { min: 0, max: 96_700, rate: 0.00 },
+        { min: 96_700, max: 600_050, rate: 0.15 },
+        { min: 600_050, max: Infinity, rate: 0.20 },
+      ],
+      niitThreshold: 250_000,
+      niitRate: 0.038,
+    },
+    marriedFilingSeparately: {
+      brackets: [
+        { min: 0, max: 48_350, rate: 0.00 },
+        { min: 48_350, max: 300_025, rate: 0.15 },
+        { min: 300_025, max: Infinity, rate: 0.20 },
+      ],
+      niitThreshold: 125_000,
+      niitRate: 0.038,
+    },
+  },
+  fica: {
+    socialSecurityRate: 0.062,
+    socialSecurityWageBase: 176_100,
+    medicareRate: 0.0145,
+    additionalMedicareRate: 0.009,
+    additionalMedicareThreshold: 200_000,
+    selfEmploymentTaxRate: 0.153,
+  },
+  aboveTheLineLimits: {
+    retirement401k: 23_500,
+    hsaIndividual: 4_300,
+    hsaFamily: 8_550,
+    iraMax: 7_000,
+    studentLoanInterestMax: 2_500,
+    tipsDeductionMax: 0,         // no OBBBA in 2025
+    autoLoanInterestMax: 0,      // no OBBBA in 2025
+  },
+};
